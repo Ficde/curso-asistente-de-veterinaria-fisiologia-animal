@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+/* 🐾 HUELLAS SUAVES FICDE */
+.huella {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    opacity: 0.85;
+    z-index: 9999;
+    color: var(--ficde-naranja);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    animation: huellaFade 2.8s ease-out forwards;
+}
+
+@keyframes huellaFade {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(0.75) translateY(24px);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Fisiología Animal</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos básicos de fisiología, homeostasis, medio interno y mecanismos de control.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Homeostasis, retroalimentación, integración de sistemas y relación con signos clínicos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos de shock, falla respiratoria, deshidratación, trastornos hormonales y renales.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Observación de signos vitales, hidratación, diuresis, temperatura y función respiratoria.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO – FISIOLOGÍA =====
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Definición de fisiología',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La fisiología estudia cómo funcionan los órganos y sistemas del cuerpo', color: 'green' },
+        { text: 'Se ocupa solo de la forma de las estructuras, no de su función', color: 'red' },
+        { text: 'Incluye procesos como respiración, circulación y digestión', color: 'green' },
+        { text: 'No tiene relación con la clínica veterinaria', color: 'red' }
+      ],
+      tutor: 'Pensá en fisiología como el “manual de funcionamiento” del organismo.',
+      explanation: 'La fisiología se centra en los procesos funcionales de órganos y sistemas que permiten la vida.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Homeostasis',
+      title: 'Equilibrio interno',
+      instruction: 'Selecciona afirmaciones correctas sobre la homeostasis.',
+      items: [
+        { text: 'Mantener estable el medio interno frente a cambios externos', correct: true },
+        { text: 'Depende de la integración entre varios sistemas (nervioso, endocrino, renal, etc.)', correct: true },
+        { text: 'Es un estado completamente fijo sin variaciones', correct: false },
+        { text: 'Se apoya en mecanismos de retroalimentación', correct: true }
+      ],
+      tutor: 'Imaginá la homeostasis como un equilibrio dinámico, no rígido.',
+      explanation: 'La homeostasis describe la capacidad de mantener constantes ciertos parámetros mediante sistemas de control.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Medio interno',
+      title: 'Concepto de medio interno',
+      instruction: 'Marca en verde las ideas correctas.',
+      items: [
+        { text: 'Corresponde a los líquidos que bañan las células (líquido intersticial, plasma)', color: 'green' },
+        { text: 'Incluye directamente el aire de los pulmones', color: 'red' },
+        { text: 'Su composición debe mantenerse dentro de ciertos rangos', color: 'green' },
+        { text: 'No tiene relevancia para el funcionamiento celular', color: 'red' }
+      ],
+      tutor: 'Pensá que las células “viven” sumergidas en ese medio.',
+      explanation: 'El medio interno es el entorno líquido inmediato de las células, cuyo control es esencial para la función celular.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Control',
+      title: 'Mecanismos de control fisiológico',
+      instruction: 'Selecciona mecanismos generales de control de funciones.',
+      items: [
+        { text: 'Sistema nervioso', correct: true },
+        { text: 'Sistema endocrino', correct: true },
+        { text: 'Reflejos y arcos reflejos', correct: true },
+        { text: 'Factores mágicos sin base biológica', correct: false }
+      ],
+      tutor: 'Relacioná control rápido con sistema nervioso y control más lento con hormonas.',
+      explanation: 'Las funciones fisiológicas se coordinan a través de señales nerviosas y hormonales integradas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Digestivo',
+      title: 'Funciones fisiológicas del sistema digestivo',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Permite la digestión mecánica y química del alimento', color: 'green' },
+        { text: 'Se encarga de la absorción de nutrientes en intestino delgado', color: 'green' },
+        { text: 'No participa en la regulación del agua y electrolitos', color: 'red' },
+        { text: 'Incluye funciones de motilidad (peristaltismo, mezcla)', color: 'green' }
+      ],
+      tutor: 'Pensá el aparato digestivo como una cadena de procesos coordinados.',
+      explanation: 'La fisiología digestiva incluye secreciones, motilidad y absorción de nutrientes y agua.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Respiratorio',
+      title: 'Funciones del sistema respiratorio',
+      instruction: 'Selecciona enunciados correctos.',
+      items: [
+        { text: 'Intercambio gaseoso de oxígeno y dióxido de carbono', correct: true },
+        { text: 'Participación en el equilibrio ácido-base', correct: true },
+        { text: 'Regulación de la temperatura en algunas especies', correct: true },
+        { text: 'Funciona igual independientemente de la especie y el tamaño', correct: false }
+      ],
+      tutor: 'No olvides el papel respiratorio en el pH y en la termorregulación.',
+      explanation: 'La fisiología respiratoria abarca ventilación, difusión de gases y su contribución al pH y a la termorregulación.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Circulatorio',
+      title: 'Objetivos del sistema circulatorio',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Transportar oxígeno y nutrientes a los tejidos', color: 'green' },
+        { text: 'Retirar dióxido de carbono y productos de desecho', color: 'green' },
+        { text: 'Distribuir hormonas y células de defensa', color: 'green' },
+        { text: 'Solo sirve para mover sangre sin función específica', color: 'red' }
+      ],
+      tutor: 'Visualizá la circulación como una red logística del organismo.',
+      explanation: 'La fisiología circulatoria se ocupa del transporte de sustancias, defensa y regulación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Renal',
+      title: 'Funciones del riñón desde la fisiología',
+      instruction: 'Selecciona roles fisiológicos del riñón.',
+      items: [
+        { text: 'Regulación del volumen y composición de líquidos corporales', correct: true },
+        { text: 'Eliminación de productos de desecho', correct: true },
+        { text: 'Participación en el control de la presión arterial', correct: true },
+        { text: 'Producción de hormonas como eritropoyetina', correct: true }
+      ],
+      tutor: 'Pensá en el riñón como filtro, regulador y órgano endocrino.',
+      explanation: 'La fisiología renal incluye filtración, reabsorción, secreción y funciones hormonales.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Endocrino',
+      title: 'Hormonas y regulación',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Las hormonas actúan como mensajeros químicos a distancia', color: 'green' },
+        { text: 'Se liberan a la sangre por glándulas endocrinas', color: 'green' },
+        { text: 'Su acción suele ser más lenta y prolongada que la nerviosa', color: 'green' },
+        { text: 'No tienen relación con la homeostasis', color: 'red' }
+      ],
+      tutor: 'Relacioná cada hormona con la variable que ayuda a regular.',
+      explanation: 'El sistema endocrino regula múltiples funciones mediante hormonas circulantes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Nervioso',
+      title: 'Sistema nervioso y control rápido',
+      instruction: 'Selecciona enunciados correctos.',
+      items: [
+        { text: 'Integra estímulos y respuestas en milisegundos', correct: true },
+        { text: 'Coordina músculos, vísceras y órganos de los sentidos', correct: true },
+        { text: 'Trabaja en conjunto con el sistema endocrino', correct: true },
+        { text: 'Siempre actúa de forma consciente', correct: false }
+      ],
+      tutor: 'Pensá en reflejos y respuestas automáticas además de percepciones conscientes.',
+      explanation: 'La fisiología nerviosa se ocupa de integración rápida y control voluntario e involuntario.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Homeostasis',
+      title: 'Importancia de la homeostasis',
+      instruction: 'Explica con tus palabras por qué el mantenimiento del medio interno es clave para la vida de las células.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('medio interno') ||
+          v.includes('liquido') ||
+          v.includes('entorno')
+        ) && (
+          v.includes('celul') ||
+          v.includes('funcion') ||
+          v.includes('vida')
+        ) && (
+          v.includes('constante') ||
+          v.includes('equilibr') ||
+          v.includes('rango')
+        );
+      },
+      tutor: 'Mencioná al menos una variable (temperatura, pH, glucosa, etc.) que deba mantenerse estable.',
+      explanation: 'El concepto de homeostasis vincula la estabilidad del medio interno con la viabilidad celular.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Retroalimentación',
+      title: 'Retroalimentación negativa y positiva',
+      instruction: 'Selecciona afirmaciones correctas sobre retroalimentación.',
+      items: [
+        { text: 'La retroalimentación negativa tiende a contrarrestar cambios y volver al valor de referencia', correct: true },
+        { text: 'La retroalimentación positiva amplifica un cambio inicial', correct: true },
+        { text: 'Todos los procesos fisiológicos son de retroalimentación positiva', correct: false },
+        { text: 'Muchos controles de homeostasis usan retroalimentación negativa', correct: true }
+      ],
+      tutor: 'Pensá en regulación de temperatura o glucemia como ejemplos de retroalimentación negativa.',
+      explanation: 'Los mecanismos de control usan la retroalimentación negativa para mantener parámetros dentro de rangos fisiológicos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Digestivo',
+      title: 'Digestión y motilidad',
+      instruction: 'Marca en verde las asociaciones correctas.',
+      items: [
+        { text: 'La motilidad ayuda a mezclar el contenido intestinal con secreciones digestivas', color: 'green' },
+        { text: 'Las contracciones segmentarias favorecen la mezcla y contacto con la mucosa', color: 'green' },
+        { text: 'La motilidad es irrelevante para la absorción', color: 'red' },
+        { text: 'El tránsito demasiado rápido puede reducir la absorción de nutrientes', color: 'green' }
+      ],
+      tutor: 'Conectá la velocidad del tránsito con la eficacia de la digestión y absorción.',
+      explanation: 'La fisiología digestiva relaciona motilidad con mezcla, tiempo de contacto y absorción.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Respiratorio',
+      title: 'Ventilación y perfusión',
+      instruction: 'Selecciona enunciados correctos sobre respiración.',
+      items: [
+        { text: 'La ventilación es el movimiento de aire hacia y desde los alveolos', correct: true },
+        { text: 'La perfusión es el flujo sanguíneo a través de los capilares pulmonares', correct: true },
+        { text: 'Un buen intercambio gaseoso requiere equilibrio entre ventilación y perfusión', correct: true },
+        { text: 'Si una zona está ventilada pero no perfundida, el intercambio es ineficaz', correct: true }
+      ],
+      tutor: 'Pensá en alveolo + capilar como una unidad funcional.',
+      explanation: 'El intercambio gaseoso depende del acoplamiento entre ventilación alveolar y perfusión capilar.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Circulatorio',
+      title: 'Gasto cardíaco y presión',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'El gasto cardíaco depende de la frecuencia y del volumen sistólico', color: 'green' },
+        { text: 'La presión arterial se relaciona con el gasto cardíaco y la resistencia periférica', color: 'green' },
+        { text: 'Cambios en el tono vascular pueden modificar la presión arterial', color: 'green' },
+        { text: 'La frecuencia cardíaca no influye nunca en el gasto cardíaco', color: 'red' }
+      ],
+      tutor: 'Imaginá el aparato circulatorio como una bomba y una red de tuberías con resistencia variable.',
+      explanation: 'La fisiología cardiovascular vincula gasto, resistencia y presión como variables interdependientes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Renal',
+      title: 'Filtración y reabsorción',
+      instruction: 'Selecciona enunciados correctos sobre la función renal.',
+      items: [
+        { text: 'El filtrado glomerular elimina agua y solutos desde el plasma al túbulo', correct: true },
+        { text: 'La reabsorción tubular devuelve sustancias útiles a la sangre', correct: true },
+        { text: 'La secreción tubular añade sustancias desde la sangre al túbulo', correct: true },
+        { text: 'La orina final refleja el balance entre filtración, reabsorción y secreción', correct: true }
+      ],
+      tutor: 'Pensá en tres procesos básicos en cada nefrona.',
+      explanation: 'La formación de orina combina filtración glomerular con reabsorción y secreción tubulares.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Endocrino',
+      title: 'Ejes hormonales',
+      instruction: 'Marca en verde las ideas coherentes con la regulación hormonal.',
+      items: [
+        { text: 'Algunas glándulas están reguladas por ejes hipotálamo–hipófisis–órgano blanco', color: 'green' },
+        { text: 'La concentración de hormona suele regularse por retroalimentación negativa', color: 'green' },
+        { text: 'Las hormonas nunca actúan sobre receptores específicos', color: 'red' },
+        { text: 'Cambios en una hormona pueden afectar varias funciones a la vez', color: 'green' }
+      ],
+      tutor: 'Relacioná cada hormona con su eje de control y sus tejidos diana.',
+      explanation: 'Muchos sistemas hormonales se organizan en ejes jerárquicos con feedback negativo.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Nervioso',
+      title: 'Reflejos y control automático',
+      instruction: 'Selecciona afirmaciones correctas sobre reflejos.',
+      items: [
+        { text: 'Un arco reflejo incluye receptor, vía aferente, centro integrador, vía eferente y efector', correct: true },
+        { text: 'Los reflejos permiten respuestas rápidas sin pasar por la conciencia', correct: true },
+        { text: 'No tienen importancia en la regulación de funciones viscerales', correct: false },
+        { text: 'Muchos reflejos pueden modularse por centros superiores', correct: true }
+      ],
+      tutor: 'Pensá en reflejos posturales, viscerales y de protección.',
+      explanation: 'Los reflejos son circuitos básicos de control rápido, modificables por estructuras superiores.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Integración',
+      title: 'Trabajo conjunto de sistemas',
+      instruction: 'Marca en verde las asociaciones correctas.',
+      items: [
+        { text: 'El sistema respiratorio y el circulatorio cooperan en el transporte de gases', color: 'green' },
+        { text: 'El sistema renal y el cardiovascular participan en la regulación de la presión arterial', color: 'green' },
+        { text: 'El sistema digestivo funciona totalmente independiente del resto', color: 'red' },
+        { text: 'El sistema endocrino coordina respuestas de varios órganos a la vez', color: 'green' }
+      ],
+      tutor: 'Nunca estudies un sistema aislado: pensá siempre en la integración.',
+      explanation: 'La fisiología muestra la interdependencia de sistemas para mantener la homeostasis.'
+    },
+    {
+      type: 'text',
+      badge: 'Aplicación clínica',
+      title: 'Fisiología y signos clínicos',
+      instruction: 'Describe brevemente cómo conocer la fisiología ayuda a interpretar al menos un signo clínico (por ejemplo, taquicardia, disnea o poliuria).',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('taquic') || v.includes('disne') || v.includes('poliur') || v.includes('signo')) &&
+          (v.includes('fisiolog') || v.includes('funcion') || v.includes('mecanismo'))
+        );
+      },
+      tutor: 'Elegí un signo y enlazalo con el sistema y el mecanismo fisiológico implicado.',
+      explanation: 'La interpretación de signos clínicos se basa en comprender los mecanismos fisiológicos subyacentes.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Shock',
+      title: 'Caso de shock circulatorio',
+      instruction: 'Un perro llega con pulso débil, mucosas pálidas y extremidades frías. Explica qué está pasando a nivel del sistema circulatorio y por qué estos signos pueden aparecer.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('perfus') ||
+          v.includes('flujo') ||
+          v.includes('presion') ||
+          v.includes('gasto')
+        ) && (
+          v.includes('tejid') ||
+          v.includes('oxigen')
+        );
+      },
+      tutor: 'Comentá la relación entre presión arterial, gasto cardíaco y perfusión tisular.',
+      explanation: 'El shock implica alteraciones en la perfusión y distribución de sangre que se reflejan en signos periféricos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Insuficiencia respiratoria',
+      title: 'Problema respiratorio agudo',
+      instruction: 'Un gato presenta respiración rápida y superficial. Marca en verde las posibles explicaciones fisiológicas.',
+      items: [
+        { text: 'Intento de compensar una mala oxigenación', color: 'green' },
+        { text: 'Aumento del esfuerzo para eliminar dióxido de carbono', color: 'green' },
+        { text: 'Siempre indica solo ansiedad sin compromiso respiratorio', color: 'red' },
+        { text: 'Puede relacionarse con alteraciones en ventilación o perfusión', color: 'green' }
+      ],
+      tutor: 'Pensá en ventilación alveolar, intercambio gaseoso y trabajo respiratorio.',
+      explanation: 'Cambios en frecuencia y profundidad respiratoria suelen reflejar alteraciones ventilatorias o de intercambio gaseoso.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Deshidratación',
+      title: 'Alteraciones de líquidos corporales',
+      instruction: 'Un animal lleva días con diarrea y vómitos. Selecciona efectos fisiológicos probables.',
+      items: [
+        { text: 'Disminución del volumen de líquido extracelular', correct: true },
+        { text: 'Alteraciones en electrolitos (como sodio y potasio)', correct: true },
+        { text: 'Aumento del riesgo de hipotensión', correct: true },
+        { text: 'Mejoría espontánea del volumen circulante sin reposición', correct: false }
+      ],
+      tutor: 'Relacioná pérdidas digestivas con compartimentos de líquidos y presión arterial.',
+      explanation: 'La pérdida de agua y electrolitos puede comprometer volumen circulante y perfusión.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Termorregulación',
+      title: 'Golpe de calor',
+      instruction: 'Un perro braquicéfalo estuvo al sol y muestra jadeo intenso, debilidad y temperatura muy elevada. Marca en verde interpretaciones fisiológicas adecuadas.',
+      items: [
+        { text: 'Hay fracaso de los mecanismos de pérdida de calor', color: 'green' },
+        { text: 'El jadeo intenta aumentar la disipación de calor por evaporación', color: 'green' },
+        { text: 'La temperatura corporal elevada puede dañar proteínas y membranas', color: 'green' },
+        { text: 'No existe relación entre la temperatura externa y la interna', color: 'red' }
+      ],
+      tutor: 'Pensá en balance entre producción y pérdida de calor.',
+      explanation: 'La termorregulación depende de mecanismos respiratorios, circulatorios y comportamentales que pueden fallar en calor extremo.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Renal',
+      title: 'Insuficiencia renal aguda',
+      instruction: 'Un paciente deja de producir orina. Selecciona posibles consecuencias fisiológicas.',
+      items: [
+        { text: 'Acumulación de productos nitrogenados en sangre', correct: true },
+        { text: 'Alteración del equilibrio ácido-base', correct: true },
+        { text: 'Retención de agua y electrolitos', correct: true },
+        { text: 'Mejor eliminación de desechos por falta de filtración', correct: false }
+      ],
+      tutor: 'Relacioná la caída del filtrado con la acumulación de sustancias en el medio interno.',
+      explanation: 'La falla renal aguda compromete la excreción y la regulación del volumen y electrolitos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Endocrino',
+      title: 'Trastorno hormonal',
+      instruction: 'Un perro con hipotiroidismo muestra letargia, aumento de peso y piel seca. Marca en verde interpretaciones fisiológicas correctas.',
+      items: [
+        { text: 'Disminución del metabolismo basal', color: 'green' },
+        { text: 'Reducción de la producción de calor', color: 'green' },
+        { text: 'Alteraciones en la renovación de la piel y el pelo', color: 'green' },
+        { text: 'Aumento de la producción de hormonas tiroideas', color: 'red' }
+      ],
+      tutor: 'Conectá cada signo con la función reguladora de la hormona afectada.',
+      explanation: 'La reducción de hormonas tiroideas disminuye el metabolismo y afecta múltiples tejidos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Nervioso',
+      title: 'Reflejo alterado',
+      instruction: 'Un reflejo patelar está disminuido en un miembro. Selecciona posibles niveles de alteración.',
+      items: [
+        { text: 'Receptor o nervio sensitivo en el músculo', correct: true },
+        { text: 'Conexiones en la médula espinal', correct: true },
+        { text: 'Nervio motor hacia el músculo', correct: true },
+        { text: 'Siempre indica un problema puramente psicológico', correct: false }
+      ],
+      tutor: 'Recordá todos los componentes del arco reflejo cuando interpretes cambios.',
+      explanation: 'Los reflejos dependen de la integridad de todas las partes del arco reflejo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Glucemia',
+      title: 'Hipoglucemia',
+      instruction: 'Un cachorro ha estado varias horas sin comer y presenta debilidad y temblores. Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'Puede haber descenso de la glucosa sanguínea', color: 'green' },
+        { text: 'El sistema nervioso es sensible a la falta de glucosa', color: 'green' },
+        { text: 'La homeostasis de la glucemia involucra hormonas como insulina y glucagón', color: 'green' },
+        { text: 'La glucosa no es relevante como fuente de energía', color: 'red' }
+      ],
+      tutor: 'Pensá en reservas de glucógeno, respuesta hormonal y demanda del sistema nervioso.',
+      explanation: 'El control de la glucemia es un ejemplo de regulación homeostática con impacto rápido en signos neurológicos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Respiratorio/cardiaco',
+      title: 'Ejercicio intenso',
+      instruction: 'Un perro en actividad prolongada muestra aumento de frecuencia cardíaca y respiratoria. Selecciona explicaciones fisiológicas.',
+      items: [
+        { text: 'Mayor demanda de oxígeno por los músculos', correct: true },
+        { text: 'Aumento de producción de CO2 y calor', correct: true },
+        { text: 'Necesidad de incrementar el gasto cardíaco', correct: true },
+        { text: 'Disminución del flujo sanguíneo muscular durante el ejercicio', correct: false }
+      ],
+      tutor: 'Conectá ejercicio con aumento del trabajo de sistemas cardiovascular y respiratorio.',
+      explanation: 'El ejercicio incrementa la demanda metabólica, exigiendo adaptación de respiración y circulación.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Integración clínica',
+      title: 'Vómitos y respiración rápida',
+      instruction: 'Un animal con vómitos intensos comienza a respirar rápido y profundo. Marca en verde interpretaciones posibles.',
+      items: [
+        { text: 'Podría estar intentando compensar un trastorno ácido-base', color: 'green' },
+        { text: 'La respiración no tiene relación con los desequilibrios químicos', color: 'red' },
+        { text: 'El sistema respiratorio puede ayudar a corregir cambios en el pH', color: 'green' },
+        { text: 'Solo el riñón corrige los trastornos ácido-base', color: 'red' }
+      ],
+      tutor: 'Pensá en la interacción entre sistemas respiratorio y renal en el equilibrio ácido-base.',
+      explanation: 'La fisiología integra respuestas respiratorias y renales para manejar alteraciones del pH.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Signos vitales',
+      title: 'Observación de funciones básicas',
+      instruction: 'Selecciona parámetros que es importante vigilar desde la fisiología.',
+      items: [
+        { text: 'Frecuencia cardíaca', correct: true },
+        { text: 'Frecuencia respiratoria', correct: true },
+        { text: 'Temperatura corporal', correct: true },
+        { text: 'Nivel de conciencia y respuesta a estímulos', correct: true }
+      ],
+      tutor: 'Estos parámetros te dan una “foto rápida” del estado fisiológico general.',
+      explanation: 'Los signos vitales reflejan el funcionamiento integrado de sistemas clave.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Respiración',
+      title: 'Evaluar respiración',
+      instruction: 'Marca en verde buenas prácticas al observar la respiración de un animal.',
+      items: [
+        { text: 'Contar respiraciones por minuto en reposo', color: 'green' },
+        { text: 'Observar si el esfuerzo respiratorio es normal o aumentado', color: 'green' },
+        { text: 'Ignorar ruidos anormales como estertores o silbidos', color: 'red' },
+        { text: 'Registrar si predomina respiración costal o abdominal', color: 'green' }
+      ],
+      tutor: 'No mires solo la frecuencia: fijate en el patrón y el esfuerzo.',
+      explanation: 'La evaluación fisiológica de la respiración incluye frecuencia, tipo y sonidos respiratorios.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Circulación',
+      title: 'Evaluación circulatoria básica',
+      instruction: 'Selecciona maniobras útiles para valorar el estado circulatorio.',
+      items: [
+        { text: 'Palpar pulso periférico', correct: true },
+        { text: 'Observar color de mucosas', correct: true },
+        { text: 'Medir tiempo de relleno capilar', correct: true },
+        { text: 'Basarse solo en la actitud del animal sin exploración', correct: false }
+      ],
+      tutor: 'Usá todas estas observaciones para inferir perfusión y presión.',
+      explanation: 'La fisiología circulatoria se refleja en parámetros clínicos como pulso y color de mucosas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hidratación',
+      title: 'Evaluar estado hídrico',
+      instruction: 'Marca en verde acciones apropiadas para valorar la hidratación.',
+      items: [
+        { text: 'Evaluar el turgor de la piel', color: 'green' },
+        { text: 'Observar humedad de mucosas', color: 'green' },
+        { text: 'Ignorar la historia de vómitos o diarrea', color: 'red' },
+        { text: 'Valorar cambios en peso corporal en poco tiempo', color: 'green' }
+      ],
+      tutor: 'Combiná signos físicos con la historia para estimar el estado de líquidos.',
+      explanation: 'El estado hídrico se aprecia por varios signos que reflejan cambios en los compartimentos líquidos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Respiratorio',
+      title: 'Registro de función respiratoria',
+      instruction: 'Selecciona datos que conviene anotar en la historia clínica.',
+      items: [
+        { text: 'Frecuencia respiratoria y tipo de respiración', correct: true },
+        { text: 'Presencia de tos o ruidos anormales', correct: true },
+        { text: 'Situaciones que desencadenan la dificultad respiratoria', correct: true },
+        { text: 'Solo que “respira mal” sin detalles', correct: false }
+      ],
+      tutor: 'Cuantos más detalles anotes, mejor podrás relacionar con mecanismos fisiológicos.',
+      explanation: 'Una buena anamnesis y exploración respiratoria facilitan la interpretación fisiológica del problema.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Temperatura',
+      title: 'Control de temperatura corporal',
+      instruction: 'Marca en verde prácticas adecuadas sobre termorregulación.',
+      items: [
+        { text: 'Tomar la temperatura rectal con termómetro adecuado', color: 'green' },
+        { text: 'Comparar con rangos normales para la especie', color: 'green' },
+        { text: 'Suponer que la temperatura al tacto siempre es fiable', color: 'red' },
+        { text: 'Repetir la medición si el valor no coincide con el estado clínico', color: 'green' }
+      ],
+      tutor: 'La temperatura es un dato clave para valorar equilibrio térmico y procesos patológicos.',
+      explanation: 'La medición objetiva de la temperatura permite evaluar la termorregulación y detectar fiebre o hipotermia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Aparato urinario',
+      title: 'Monitoreo de diuresis',
+      instruction: 'Selecciona prácticas útiles al vigilar la producción de orina.',
+      items: [
+        { text: 'Observar frecuencia y cantidad aproximada de micción', correct: true },
+        { text: 'Notar cambios en el color y el olor de la orina', correct: true },
+        { text: 'Registrar periodos sin orinar en pacientes críticos', correct: true },
+        { text: 'Desestimar la diuresis porque “no es importante”', correct: false }
+      ],
+      tutor: 'La diuresis es un indicador sensible de la función renal y circulatoria.',
+      explanation: 'Cambios en la producción urinaria reflejan ajustes o fallos en la función renal y hemodinámica.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Metabolismo',
+      title: 'Control de peso y metabolismo',
+      instruction: 'Marca en verde medidas básicas relacionadas con el metabolismo.',
+      items: [
+        { text: 'Registrar peso periódicamente en animales en tratamiento largo', color: 'green' },
+        { text: 'Relacionar cambios de peso con dieta, ejercicio y estado hormonal', color: 'green' },
+        { text: 'Ignorar aumentos de peso si el animal “come bien”', color: 'red' },
+        { text: 'Considerar que cambios bruscos pueden indicar enfermedad sistémica', color: 'green' }
+      ],
+      tutor: 'El peso corporal es un reflejo del balance entre ingesta, gasto y metabolismo.',
+      explanation: 'La fisiología metabólica se expresa en variaciones de peso y composición corporal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Educación',
+      title: 'Uso de la fisiología en la práctica',
+      instruction: 'Selecciona formas de aplicar lo aprendido en fisiología.',
+      items: [
+        { text: 'Interpretar mejor los signos vitales', correct: true },
+        { text: 'Explicar al tutor del animal qué ocurre en el organismo', correct: true },
+        { text: 'Colaborar con el veterinario en el monitoreo de tratamientos', correct: true },
+        { text: 'Tomar decisiones sin considerar la función de los sistemas', correct: false }
+      ],
+      tutor: 'Tu comprensión de la fisiología mejora la calidad de la asistencia diaria.',
+      explanation: 'El conocimiento fisiológico permite una colaboración más informada en la atención veterinaria.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Resumen funcional',
+      instruction: 'Marca en verde ideas que resumen el enfoque del módulo.',
+      items: [
+        { text: 'La fisiología explica “cómo” funcionan los sistemas', color: 'green' },
+        { text: 'Se integra con anatomía, patología y clínica', color: 'green' },
+        { text: 'No aporta nada a la interpretación de signos clínicos', color: 'red' },
+        { text: 'Es base para entender compensaciones y descompensaciones del organismo', color: 'green' }
+      ],
+      tutor: 'Tené presente la fisiología cada vez que observes o registres un signo.',
+      explanation: 'El módulo de fisiología articula estructura, función y clínica como partes de un mismo marco explicativo.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+<script>
+/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
+let lastHuella = 0;
+
+document.addEventListener("mousemove", (e) => {
+    // SOLO cuando está visible la pantalla de selección
+    const inicio = document.getElementById("selectionScreen");
+    if (!inicio || inicio.style.display === "none") return;
+
+    const now = Date.now();
+    if (now - lastHuella < 140) return; // velocidad suave
+    lastHuella = now;
+
+    const huella = document.createElement("span");
+    huella.className = "huella";
+    huella.textContent = "🐾";
+
+    huella.style.left = (e.clientX + 4) + "px";
+    huella.style.top = (e.clientY + 4) + "px";
+
+    document.body.appendChild(huella);
+
+    setTimeout(() => {
+        huella.remove();
+    }, 2800);
+});
+</script>
+</body>
+</html>
