@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Fisiología Veterinaria</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -332,33 +352,11 @@
             .fede-avatar-large { width: 80px; height: 80px; }
             .tutor-bubble::after { display: none; }
         }
-/* 🐾 HUELLAS SUAVES FICDE */
-.huella {
-    position: fixed;
-    pointer-events: none;
-    font-size: 22px;
-    opacity: 0.85;
-    z-index: 9999;
-    color: var(--ficde-naranja);
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-    animation: huellaFade 2.8s ease-out forwards;
-}
-
-@keyframes huellaFade {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 0.85;
-    }
-    100% {
-        transform: scale(0.75) translateY(24px);
-        opacity: 0;
-    }
-}
     </style>
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -385,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Fisiología Animal</div>
+            <div class="module-tag">Módulo: Fisiología Veterinaria</div>
         </header>
 
         <div id="selectionScreen">
@@ -401,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Conceptos básicos de fisiología, homeostasis, medio interno y mecanismos de control.</div>
+                    <div class="block-desc">Concepto de homeostasia, fisiología celular, morfología de la célula, fases de la digestión, funciones de la sangre, hematosis y estructura neuronal.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Homeostasis, retroalimentación, integración de sistemas y relación con signos clínicos.</div>
+                    <div class="block-desc">Límites de la terapia genética, riesgos digestivos en herbívoros, abusos circulatorios, contaminación respiratoria, equilibrio hídrico y bienestar animal.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Casos de shock, falla respiratoria, deshidratación, trastornos hormonales y renales.</div>
+                    <div class="block-desc">Gestión de fermentación de la vaca, buche y molleja en aves, monitoreo de volumen urinario, impulsos neuronales y termorregulación.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Observación de signos vitales, hidratación, diuresis, temperatura y función respiratoria.</div>
+                    <div class="block-desc">Pasos de formación de orina, estructura genética del ADN, fases de reproducción celular, división del sistema nervioso y acción conductual.</div>
                 </div>
             </div>
         </div>
@@ -470,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -516,607 +514,555 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: MÓDULO – FISIOLOGÍA =====
-const modules = {
-
-  // ===================== SÍNTESIS =====================
-  sintesis: [
-    {
-      type: 'traffic',
-      badge: 'Conceptos',
-      title: 'Definición de fisiología',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'La fisiología estudia cómo funcionan los órganos y sistemas del cuerpo', color: 'green' },
-        { text: 'Se ocupa solo de la forma de las estructuras, no de su función', color: 'red' },
-        { text: 'Incluye procesos como respiración, circulación y digestión', color: 'green' },
-        { text: 'No tiene relación con la clínica veterinaria', color: 'red' }
-      ],
-      tutor: 'Pensá en fisiología como el “manual de funcionamiento” del organismo.',
-      explanation: 'La fisiología se centra en los procesos funcionales de órganos y sistemas que permiten la vida.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Homeostasis',
-      title: 'Equilibrio interno',
-      instruction: 'Selecciona afirmaciones correctas sobre la homeostasis.',
-      items: [
-        { text: 'Mantener estable el medio interno frente a cambios externos', correct: true },
-        { text: 'Depende de la integración entre varios sistemas (nervioso, endocrino, renal, etc.)', correct: true },
-        { text: 'Es un estado completamente fijo sin variaciones', correct: false },
-        { text: 'Se apoya en mecanismos de retroalimentación', correct: true }
-      ],
-      tutor: 'Imaginá la homeostasis como un equilibrio dinámico, no rígido.',
-      explanation: 'La homeostasis describe la capacidad de mantener constantes ciertos parámetros mediante sistemas de control.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Medio interno',
-      title: 'Concepto de medio interno',
-      instruction: 'Marca en verde las ideas correctas.',
-      items: [
-        { text: 'Corresponde a los líquidos que bañan las células (líquido intersticial, plasma)', color: 'green' },
-        { text: 'Incluye directamente el aire de los pulmones', color: 'red' },
-        { text: 'Su composición debe mantenerse dentro de ciertos rangos', color: 'green' },
-        { text: 'No tiene relevancia para el funcionamiento celular', color: 'red' }
-      ],
-      tutor: 'Pensá que las células “viven” sumergidas en ese medio.',
-      explanation: 'El medio interno es el entorno líquido inmediato de las células, cuyo control es esencial para la función celular.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Control',
-      title: 'Mecanismos de control fisiológico',
-      instruction: 'Selecciona mecanismos generales de control de funciones.',
-      items: [
-        { text: 'Sistema nervioso', correct: true },
-        { text: 'Sistema endocrino', correct: true },
-        { text: 'Reflejos y arcos reflejos', correct: true },
-        { text: 'Factores mágicos sin base biológica', correct: false }
-      ],
-      tutor: 'Relacioná control rápido con sistema nervioso y control más lento con hormonas.',
-      explanation: 'Las funciones fisiológicas se coordinan a través de señales nerviosas y hormonales integradas.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Digestivo',
-      title: 'Funciones fisiológicas del sistema digestivo',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Permite la digestión mecánica y química del alimento', color: 'green' },
-        { text: 'Se encarga de la absorción de nutrientes en intestino delgado', color: 'green' },
-        { text: 'No participa en la regulación del agua y electrolitos', color: 'red' },
-        { text: 'Incluye funciones de motilidad (peristaltismo, mezcla)', color: 'green' }
-      ],
-      tutor: 'Pensá el aparato digestivo como una cadena de procesos coordinados.',
-      explanation: 'La fisiología digestiva incluye secreciones, motilidad y absorción de nutrientes y agua.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Respiratorio',
-      title: 'Funciones del sistema respiratorio',
-      instruction: 'Selecciona enunciados correctos.',
-      items: [
-        { text: 'Intercambio gaseoso de oxígeno y dióxido de carbono', correct: true },
-        { text: 'Participación en el equilibrio ácido-base', correct: true },
-        { text: 'Regulación de la temperatura en algunas especies', correct: true },
-        { text: 'Funciona igual independientemente de la especie y el tamaño', correct: false }
-      ],
-      tutor: 'No olvides el papel respiratorio en el pH y en la termorregulación.',
-      explanation: 'La fisiología respiratoria abarca ventilación, difusión de gases y su contribución al pH y a la termorregulación.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Circulatorio',
-      title: 'Objetivos del sistema circulatorio',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Transportar oxígeno y nutrientes a los tejidos', color: 'green' },
-        { text: 'Retirar dióxido de carbono y productos de desecho', color: 'green' },
-        { text: 'Distribuir hormonas y células de defensa', color: 'green' },
-        { text: 'Solo sirve para mover sangre sin función específica', color: 'red' }
-      ],
-      tutor: 'Visualizá la circulación como una red logística del organismo.',
-      explanation: 'La fisiología circulatoria se ocupa del transporte de sustancias, defensa y regulación.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Renal',
-      title: 'Funciones del riñón desde la fisiología',
-      instruction: 'Selecciona roles fisiológicos del riñón.',
-      items: [
-        { text: 'Regulación del volumen y composición de líquidos corporales', correct: true },
-        { text: 'Eliminación de productos de desecho', correct: true },
-        { text: 'Participación en el control de la presión arterial', correct: true },
-        { text: 'Producción de hormonas como eritropoyetina', correct: true }
-      ],
-      tutor: 'Pensá en el riñón como filtro, regulador y órgano endocrino.',
-      explanation: 'La fisiología renal incluye filtración, reabsorción, secreción y funciones hormonales.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Endocrino',
-      title: 'Hormonas y regulación',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Las hormonas actúan como mensajeros químicos a distancia', color: 'green' },
-        { text: 'Se liberan a la sangre por glándulas endocrinas', color: 'green' },
-        { text: 'Su acción suele ser más lenta y prolongada que la nerviosa', color: 'green' },
-        { text: 'No tienen relación con la homeostasis', color: 'red' }
-      ],
-      tutor: 'Relacioná cada hormona con la variable que ayuda a regular.',
-      explanation: 'El sistema endocrino regula múltiples funciones mediante hormonas circulantes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Nervioso',
-      title: 'Sistema nervioso y control rápido',
-      instruction: 'Selecciona enunciados correctos.',
-      items: [
-        { text: 'Integra estímulos y respuestas en milisegundos', correct: true },
-        { text: 'Coordina músculos, vísceras y órganos de los sentidos', correct: true },
-        { text: 'Trabaja en conjunto con el sistema endocrino', correct: true },
-        { text: 'Siempre actúa de forma consciente', correct: false }
-      ],
-      tutor: 'Pensá en reflejos y respuestas automáticas además de percepciones conscientes.',
-      explanation: 'La fisiología nerviosa se ocupa de integración rápida y control voluntario e involuntario.'
-    }
-  ],
-
-  // ===================== ANÁLISIS CRÍTICO =====================
-  analisis: [
-    {
-      type: 'text',
-      badge: 'Homeostasis',
-      title: 'Importancia de la homeostasis',
-      instruction: 'Explica con tus palabras por qué el mantenimiento del medio interno es clave para la vida de las células.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          v.includes('medio interno') ||
-          v.includes('liquido') ||
-          v.includes('entorno')
-        ) && (
-          v.includes('celul') ||
-          v.includes('funcion') ||
-          v.includes('vida')
-        ) && (
-          v.includes('constante') ||
-          v.includes('equilibr') ||
-          v.includes('rango')
-        );
-      },
-      tutor: 'Mencioná al menos una variable (temperatura, pH, glucosa, etc.) que deba mantenerse estable.',
-      explanation: 'El concepto de homeostasis vincula la estabilidad del medio interno con la viabilidad celular.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Retroalimentación',
-      title: 'Retroalimentación negativa y positiva',
-      instruction: 'Selecciona afirmaciones correctas sobre retroalimentación.',
-      items: [
-        { text: 'La retroalimentación negativa tiende a contrarrestar cambios y volver al valor de referencia', correct: true },
-        { text: 'La retroalimentación positiva amplifica un cambio inicial', correct: true },
-        { text: 'Todos los procesos fisiológicos son de retroalimentación positiva', correct: false },
-        { text: 'Muchos controles de homeostasis usan retroalimentación negativa', correct: true }
-      ],
-      tutor: 'Pensá en regulación de temperatura o glucemia como ejemplos de retroalimentación negativa.',
-      explanation: 'Los mecanismos de control usan la retroalimentación negativa para mantener parámetros dentro de rangos fisiológicos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Digestivo',
-      title: 'Digestión y motilidad',
-      instruction: 'Marca en verde las asociaciones correctas.',
-      items: [
-        { text: 'La motilidad ayuda a mezclar el contenido intestinal con secreciones digestivas', color: 'green' },
-        { text: 'Las contracciones segmentarias favorecen la mezcla y contacto con la mucosa', color: 'green' },
-        { text: 'La motilidad es irrelevante para la absorción', color: 'red' },
-        { text: 'El tránsito demasiado rápido puede reducir la absorción de nutrientes', color: 'green' }
-      ],
-      tutor: 'Conectá la velocidad del tránsito con la eficacia de la digestión y absorción.',
-      explanation: 'La fisiología digestiva relaciona motilidad con mezcla, tiempo de contacto y absorción.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Respiratorio',
-      title: 'Ventilación y perfusión',
-      instruction: 'Selecciona enunciados correctos sobre respiración.',
-      items: [
-        { text: 'La ventilación es el movimiento de aire hacia y desde los alveolos', correct: true },
-        { text: 'La perfusión es el flujo sanguíneo a través de los capilares pulmonares', correct: true },
-        { text: 'Un buen intercambio gaseoso requiere equilibrio entre ventilación y perfusión', correct: true },
-        { text: 'Si una zona está ventilada pero no perfundida, el intercambio es ineficaz', correct: true }
-      ],
-      tutor: 'Pensá en alveolo + capilar como una unidad funcional.',
-      explanation: 'El intercambio gaseoso depende del acoplamiento entre ventilación alveolar y perfusión capilar.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Circulatorio',
-      title: 'Gasto cardíaco y presión',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'El gasto cardíaco depende de la frecuencia y del volumen sistólico', color: 'green' },
-        { text: 'La presión arterial se relaciona con el gasto cardíaco y la resistencia periférica', color: 'green' },
-        { text: 'Cambios en el tono vascular pueden modificar la presión arterial', color: 'green' },
-        { text: 'La frecuencia cardíaca no influye nunca en el gasto cardíaco', color: 'red' }
-      ],
-      tutor: 'Imaginá el aparato circulatorio como una bomba y una red de tuberías con resistencia variable.',
-      explanation: 'La fisiología cardiovascular vincula gasto, resistencia y presión como variables interdependientes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Renal',
-      title: 'Filtración y reabsorción',
-      instruction: 'Selecciona enunciados correctos sobre la función renal.',
-      items: [
-        { text: 'El filtrado glomerular elimina agua y solutos desde el plasma al túbulo', correct: true },
-        { text: 'La reabsorción tubular devuelve sustancias útiles a la sangre', correct: true },
-        { text: 'La secreción tubular añade sustancias desde la sangre al túbulo', correct: true },
-        { text: 'La orina final refleja el balance entre filtración, reabsorción y secreción', correct: true }
-      ],
-      tutor: 'Pensá en tres procesos básicos en cada nefrona.',
-      explanation: 'La formación de orina combina filtración glomerular con reabsorción y secreción tubulares.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Endocrino',
-      title: 'Ejes hormonales',
-      instruction: 'Marca en verde las ideas coherentes con la regulación hormonal.',
-      items: [
-        { text: 'Algunas glándulas están reguladas por ejes hipotálamo–hipófisis–órgano blanco', color: 'green' },
-        { text: 'La concentración de hormona suele regularse por retroalimentación negativa', color: 'green' },
-        { text: 'Las hormonas nunca actúan sobre receptores específicos', color: 'red' },
-        { text: 'Cambios en una hormona pueden afectar varias funciones a la vez', color: 'green' }
-      ],
-      tutor: 'Relacioná cada hormona con su eje de control y sus tejidos diana.',
-      explanation: 'Muchos sistemas hormonales se organizan en ejes jerárquicos con feedback negativo.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Nervioso',
-      title: 'Reflejos y control automático',
-      instruction: 'Selecciona afirmaciones correctas sobre reflejos.',
-      items: [
-        { text: 'Un arco reflejo incluye receptor, vía aferente, centro integrador, vía eferente y efector', correct: true },
-        { text: 'Los reflejos permiten respuestas rápidas sin pasar por la conciencia', correct: true },
-        { text: 'No tienen importancia en la regulación de funciones viscerales', correct: false },
-        { text: 'Muchos reflejos pueden modularse por centros superiores', correct: true }
-      ],
-      tutor: 'Pensá en reflejos posturales, viscerales y de protección.',
-      explanation: 'Los reflejos son circuitos básicos de control rápido, modificables por estructuras superiores.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Integración',
-      title: 'Trabajo conjunto de sistemas',
-      instruction: 'Marca en verde las asociaciones correctas.',
-      items: [
-        { text: 'El sistema respiratorio y el circulatorio cooperan en el transporte de gases', color: 'green' },
-        { text: 'El sistema renal y el cardiovascular participan en la regulación de la presión arterial', color: 'green' },
-        { text: 'El sistema digestivo funciona totalmente independiente del resto', color: 'red' },
-        { text: 'El sistema endocrino coordina respuestas de varios órganos a la vez', color: 'green' }
-      ],
-      tutor: 'Nunca estudies un sistema aislado: pensá siempre en la integración.',
-      explanation: 'La fisiología muestra la interdependencia de sistemas para mantener la homeostasis.'
-    },
-    {
-      type: 'text',
-      badge: 'Aplicación clínica',
-      title: 'Fisiología y signos clínicos',
-      instruction: 'Describe brevemente cómo conocer la fisiología ayuda a interpretar al menos un signo clínico (por ejemplo, taquicardia, disnea o poliuria).',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('taquic') || v.includes('disne') || v.includes('poliur') || v.includes('signo')) &&
-          (v.includes('fisiolog') || v.includes('funcion') || v.includes('mecanismo'))
-        );
-      },
-      tutor: 'Elegí un signo y enlazalo con el sistema y el mecanismo fisiológico implicado.',
-      explanation: 'La interpretación de signos clínicos se basa en comprender los mecanismos fisiológicos subyacentes.'
-    }
-  ],
-
-  // ===================== ESCENARIOS =====================
-  escenarios: [
-    {
-      type: 'text',
-      badge: 'Shock',
-      title: 'Caso de shock circulatorio',
-      instruction: 'Un perro llega con pulso débil, mucosas pálidas y extremidades frías. Explica qué está pasando a nivel del sistema circulatorio y por qué estos signos pueden aparecer.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          v.includes('perfus') ||
-          v.includes('flujo') ||
-          v.includes('presion') ||
-          v.includes('gasto')
-        ) && (
-          v.includes('tejid') ||
-          v.includes('oxigen')
-        );
-      },
-      tutor: 'Comentá la relación entre presión arterial, gasto cardíaco y perfusión tisular.',
-      explanation: 'El shock implica alteraciones en la perfusión y distribución de sangre que se reflejan en signos periféricos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Insuficiencia respiratoria',
-      title: 'Problema respiratorio agudo',
-      instruction: 'Un gato presenta respiración rápida y superficial. Marca en verde las posibles explicaciones fisiológicas.',
-      items: [
-        { text: 'Intento de compensar una mala oxigenación', color: 'green' },
-        { text: 'Aumento del esfuerzo para eliminar dióxido de carbono', color: 'green' },
-        { text: 'Siempre indica solo ansiedad sin compromiso respiratorio', color: 'red' },
-        { text: 'Puede relacionarse con alteraciones en ventilación o perfusión', color: 'green' }
-      ],
-      tutor: 'Pensá en ventilación alveolar, intercambio gaseoso y trabajo respiratorio.',
-      explanation: 'Cambios en frecuencia y profundidad respiratoria suelen reflejar alteraciones ventilatorias o de intercambio gaseoso.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Deshidratación',
-      title: 'Alteraciones de líquidos corporales',
-      instruction: 'Un animal lleva días con diarrea y vómitos. Selecciona efectos fisiológicos probables.',
-      items: [
-        { text: 'Disminución del volumen de líquido extracelular', correct: true },
-        { text: 'Alteraciones en electrolitos (como sodio y potasio)', correct: true },
-        { text: 'Aumento del riesgo de hipotensión', correct: true },
-        { text: 'Mejoría espontánea del volumen circulante sin reposición', correct: false }
-      ],
-      tutor: 'Relacioná pérdidas digestivas con compartimentos de líquidos y presión arterial.',
-      explanation: 'La pérdida de agua y electrolitos puede comprometer volumen circulante y perfusión.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Termorregulación',
-      title: 'Golpe de calor',
-      instruction: 'Un perro braquicéfalo estuvo al sol y muestra jadeo intenso, debilidad y temperatura muy elevada. Marca en verde interpretaciones fisiológicas adecuadas.',
-      items: [
-        { text: 'Hay fracaso de los mecanismos de pérdida de calor', color: 'green' },
-        { text: 'El jadeo intenta aumentar la disipación de calor por evaporación', color: 'green' },
-        { text: 'La temperatura corporal elevada puede dañar proteínas y membranas', color: 'green' },
-        { text: 'No existe relación entre la temperatura externa y la interna', color: 'red' }
-      ],
-      tutor: 'Pensá en balance entre producción y pérdida de calor.',
-      explanation: 'La termorregulación depende de mecanismos respiratorios, circulatorios y comportamentales que pueden fallar en calor extremo.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Renal',
-      title: 'Insuficiencia renal aguda',
-      instruction: 'Un paciente deja de producir orina. Selecciona posibles consecuencias fisiológicas.',
-      items: [
-        { text: 'Acumulación de productos nitrogenados en sangre', correct: true },
-        { text: 'Alteración del equilibrio ácido-base', correct: true },
-        { text: 'Retención de agua y electrolitos', correct: true },
-        { text: 'Mejor eliminación de desechos por falta de filtración', correct: false }
-      ],
-      tutor: 'Relacioná la caída del filtrado con la acumulación de sustancias en el medio interno.',
-      explanation: 'La falla renal aguda compromete la excreción y la regulación del volumen y electrolitos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Endocrino',
-      title: 'Trastorno hormonal',
-      instruction: 'Un perro con hipotiroidismo muestra letargia, aumento de peso y piel seca. Marca en verde interpretaciones fisiológicas correctas.',
-      items: [
-        { text: 'Disminución del metabolismo basal', color: 'green' },
-        { text: 'Reducción de la producción de calor', color: 'green' },
-        { text: 'Alteraciones en la renovación de la piel y el pelo', color: 'green' },
-        { text: 'Aumento de la producción de hormonas tiroideas', color: 'red' }
-      ],
-      tutor: 'Conectá cada signo con la función reguladora de la hormona afectada.',
-      explanation: 'La reducción de hormonas tiroideas disminuye el metabolismo y afecta múltiples tejidos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Nervioso',
-      title: 'Reflejo alterado',
-      instruction: 'Un reflejo patelar está disminuido en un miembro. Selecciona posibles niveles de alteración.',
-      items: [
-        { text: 'Receptor o nervio sensitivo en el músculo', correct: true },
-        { text: 'Conexiones en la médula espinal', correct: true },
-        { text: 'Nervio motor hacia el músculo', correct: true },
-        { text: 'Siempre indica un problema puramente psicológico', correct: false }
-      ],
-      tutor: 'Recordá todos los componentes del arco reflejo cuando interpretes cambios.',
-      explanation: 'Los reflejos dependen de la integridad de todas las partes del arco reflejo.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Glucemia',
-      title: 'Hipoglucemia',
-      instruction: 'Un cachorro ha estado varias horas sin comer y presenta debilidad y temblores. Marca en verde afirmaciones correctas.',
-      items: [
-        { text: 'Puede haber descenso de la glucosa sanguínea', color: 'green' },
-        { text: 'El sistema nervioso es sensible a la falta de glucosa', color: 'green' },
-        { text: 'La homeostasis de la glucemia involucra hormonas como insulina y glucagón', color: 'green' },
-        { text: 'La glucosa no es relevante como fuente de energía', color: 'red' }
-      ],
-      tutor: 'Pensá en reservas de glucógeno, respuesta hormonal y demanda del sistema nervioso.',
-      explanation: 'El control de la glucemia es un ejemplo de regulación homeostática con impacto rápido en signos neurológicos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Respiratorio/cardiaco',
-      title: 'Ejercicio intenso',
-      instruction: 'Un perro en actividad prolongada muestra aumento de frecuencia cardíaca y respiratoria. Selecciona explicaciones fisiológicas.',
-      items: [
-        { text: 'Mayor demanda de oxígeno por los músculos', correct: true },
-        { text: 'Aumento de producción de CO2 y calor', correct: true },
-        { text: 'Necesidad de incrementar el gasto cardíaco', correct: true },
-        { text: 'Disminución del flujo sanguíneo muscular durante el ejercicio', correct: false }
-      ],
-      tutor: 'Conectá ejercicio con aumento del trabajo de sistemas cardiovascular y respiratorio.',
-      explanation: 'El ejercicio incrementa la demanda metabólica, exigiendo adaptación de respiración y circulación.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Integración clínica',
-      title: 'Vómitos y respiración rápida',
-      instruction: 'Un animal con vómitos intensos comienza a respirar rápido y profundo. Marca en verde interpretaciones posibles.',
-      items: [
-        { text: 'Podría estar intentando compensar un trastorno ácido-base', color: 'green' },
-        { text: 'La respiración no tiene relación con los desequilibrios químicos', color: 'red' },
-        { text: 'El sistema respiratorio puede ayudar a corregir cambios en el pH', color: 'green' },
-        { text: 'Solo el riñón corrige los trastornos ácido-base', color: 'red' }
-      ],
-      tutor: 'Pensá en la interacción entre sistemas respiratorio y renal en el equilibrio ácido-base.',
-      explanation: 'La fisiología integra respuestas respiratorias y renales para manejar alteraciones del pH.'
-    }
-  ],
-
-  // ===================== PRÁCTICA =====================
-  practica: [
-    {
-      type: 'checklist',
-      badge: 'Signos vitales',
-      title: 'Observación de funciones básicas',
-      instruction: 'Selecciona parámetros que es importante vigilar desde la fisiología.',
-      items: [
-        { text: 'Frecuencia cardíaca', correct: true },
-        { text: 'Frecuencia respiratoria', correct: true },
-        { text: 'Temperatura corporal', correct: true },
-        { text: 'Nivel de conciencia y respuesta a estímulos', correct: true }
-      ],
-      tutor: 'Estos parámetros te dan una “foto rápida” del estado fisiológico general.',
-      explanation: 'Los signos vitales reflejan el funcionamiento integrado de sistemas clave.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Respiración',
-      title: 'Evaluar respiración',
-      instruction: 'Marca en verde buenas prácticas al observar la respiración de un animal.',
-      items: [
-        { text: 'Contar respiraciones por minuto en reposo', color: 'green' },
-        { text: 'Observar si el esfuerzo respiratorio es normal o aumentado', color: 'green' },
-        { text: 'Ignorar ruidos anormales como estertores o silbidos', color: 'red' },
-        { text: 'Registrar si predomina respiración costal o abdominal', color: 'green' }
-      ],
-      tutor: 'No mires solo la frecuencia: fijate en el patrón y el esfuerzo.',
-      explanation: 'La evaluación fisiológica de la respiración incluye frecuencia, tipo y sonidos respiratorios.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Circulación',
-      title: 'Evaluación circulatoria básica',
-      instruction: 'Selecciona maniobras útiles para valorar el estado circulatorio.',
-      items: [
-        { text: 'Palpar pulso periférico', correct: true },
-        { text: 'Observar color de mucosas', correct: true },
-        { text: 'Medir tiempo de relleno capilar', correct: true },
-        { text: 'Basarse solo en la actitud del animal sin exploración', correct: false }
-      ],
-      tutor: 'Usá todas estas observaciones para inferir perfusión y presión.',
-      explanation: 'La fisiología circulatoria se refleja en parámetros clínicos como pulso y color de mucosas.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Hidratación',
-      title: 'Evaluar estado hídrico',
-      instruction: 'Marca en verde acciones apropiadas para valorar la hidratación.',
-      items: [
-        { text: 'Evaluar el turgor de la piel', color: 'green' },
-        { text: 'Observar humedad de mucosas', color: 'green' },
-        { text: 'Ignorar la historia de vómitos o diarrea', color: 'red' },
-        { text: 'Valorar cambios en peso corporal en poco tiempo', color: 'green' }
-      ],
-      tutor: 'Combiná signos físicos con la historia para estimar el estado de líquidos.',
-      explanation: 'El estado hídrico se aprecia por varios signos que reflejan cambios en los compartimentos líquidos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Respiratorio',
-      title: 'Registro de función respiratoria',
-      instruction: 'Selecciona datos que conviene anotar en la historia clínica.',
-      items: [
-        { text: 'Frecuencia respiratoria y tipo de respiración', correct: true },
-        { text: 'Presencia de tos o ruidos anormales', correct: true },
-        { text: 'Situaciones que desencadenan la dificultad respiratoria', correct: true },
-        { text: 'Solo que “respira mal” sin detalles', correct: false }
-      ],
-      tutor: 'Cuantos más detalles anotes, mejor podrás relacionar con mecanismos fisiológicos.',
-      explanation: 'Una buena anamnesis y exploración respiratoria facilitan la interpretación fisiológica del problema.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Temperatura',
-      title: 'Control de temperatura corporal',
-      instruction: 'Marca en verde prácticas adecuadas sobre termorregulación.',
-      items: [
-        { text: 'Tomar la temperatura rectal con termómetro adecuado', color: 'green' },
-        { text: 'Comparar con rangos normales para la especie', color: 'green' },
-        { text: 'Suponer que la temperatura al tacto siempre es fiable', color: 'red' },
-        { text: 'Repetir la medición si el valor no coincide con el estado clínico', color: 'green' }
-      ],
-      tutor: 'La temperatura es un dato clave para valorar equilibrio térmico y procesos patológicos.',
-      explanation: 'La medición objetiva de la temperatura permite evaluar la termorregulación y detectar fiebre o hipotermia.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Aparato urinario',
-      title: 'Monitoreo de diuresis',
-      instruction: 'Selecciona prácticas útiles al vigilar la producción de orina.',
-      items: [
-        { text: 'Observar frecuencia y cantidad aproximada de micción', correct: true },
-        { text: 'Notar cambios en el color y el olor de la orina', correct: true },
-        { text: 'Registrar periodos sin orinar en pacientes críticos', correct: true },
-        { text: 'Desestimar la diuresis porque “no es importante”', correct: false }
-      ],
-      tutor: 'La diuresis es un indicador sensible de la función renal y circulatoria.',
-      explanation: 'Cambios en la producción urinaria reflejan ajustes o fallos en la función renal y hemodinámica.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Metabolismo',
-      title: 'Control de peso y metabolismo',
-      instruction: 'Marca en verde medidas básicas relacionadas con el metabolismo.',
-      items: [
-        { text: 'Registrar peso periódicamente en animales en tratamiento largo', color: 'green' },
-        { text: 'Relacionar cambios de peso con dieta, ejercicio y estado hormonal', color: 'green' },
-        { text: 'Ignorar aumentos de peso si el animal “come bien”', color: 'red' },
-        { text: 'Considerar que cambios bruscos pueden indicar enfermedad sistémica', color: 'green' }
-      ],
-      tutor: 'El peso corporal es un reflejo del balance entre ingesta, gasto y metabolismo.',
-      explanation: 'La fisiología metabólica se expresa en variaciones de peso y composición corporal.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Educación',
-      title: 'Uso de la fisiología en la práctica',
-      instruction: 'Selecciona formas de aplicar lo aprendido en fisiología.',
-      items: [
-        { text: 'Interpretar mejor los signos vitales', correct: true },
-        { text: 'Explicar al tutor del animal qué ocurre en el organismo', correct: true },
-        { text: 'Colaborar con el veterinario en el monitoreo de tratamientos', correct: true },
-        { text: 'Tomar decisiones sin considerar la función de los sistemas', correct: false }
-      ],
-      tutor: 'Tu comprensión de la fisiología mejora la calidad de la asistencia diaria.',
-      explanation: 'El conocimiento fisiológico permite una colaboración más informada en la atención veterinaria.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Cierre',
-      title: 'Resumen funcional',
-      instruction: 'Marca en verde ideas que resumen el enfoque del módulo.',
-      items: [
-        { text: 'La fisiología explica “cómo” funcionan los sistemas', color: 'green' },
-        { text: 'Se integra con anatomía, patología y clínica', color: 'green' },
-        { text: 'No aporta nada a la interpretación de signos clínicos', color: 'red' },
-        { text: 'Es base para entender compensaciones y descompensaciones del organismo', color: 'green' }
-      ],
-      tutor: 'Tené presente la fisiología cada vez que observes o registres un signo.',
-      explanation: 'El módulo de fisiología articula estructura, función y clínica como partes de un mismo marco explicativo.'
-    }
-  ]
-};
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'fundamentos biológicos',
+                    title: 'concepto de homeostasia',
+                    instruction: 'explica en qué consiste la homeostasia y cuál es su relevancia para el funcionamiento del medio interno.',
+                    tutor: 'reflexiona sobre la necesidad de equilibrio que tienen los sistemas para sostener la vida celular.',
+                    explanation: 'la homeostasia es el mantenimiento de las condiciones estáticas o constantes que permiten el equilibrio del medio interno.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['mantenimiento', 'condiciones', 'constantes'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'procesos vitales',
+                    title: 'metabolismo celular',
+                    instruction: 'describe los dos procesos químicos principales que ocurren en el interior de las células para garantizar la energía.',
+                    tutor: 'piensa en cómo los elementos externos se convierten en combustible aprovechable para el organismo.',
+                    explanation: 'el metabolismo es el conjunto de reacciones químicas de transformación de los nutrientes para obtener energía vital.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['reacciones', 'transformacion', 'nutrientes'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'anatomía celular',
+                    title: 'morfología y formas celulares',
+                    instruction: 'identifica las formas que pueden adoptar las células animales de acuerdo a su función y ubicación tisular.',
+                    items: [
+                        { text: 'Esféricas', correct: true },
+                        { text: 'Alargadas', correct: true },
+                        { text: 'Aplanadas', correct: true },
+                        { text: 'Cuboides', correct: false },
+                        { text: 'Irregulares', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las variedades geométricas mencionadas que tapizan órganos o forman fibras musculares.',
+                    explanation: 'las células presentan formas esféricas, alargadas, aplanadas o irregulares según su estado fisiológico y rigidez de membrana.'
+                },
+                {
+                    type: 'text',
+                    badge: 'sistema digestivo',
+                    title: 'la fase de ingestión',
+                    instruction: 'explica el propósito de las partes que conforman la boca en la especie canina durante la entrada del alimento.',
+                    tutor: 'considera las acciones de prensar, desgarrar y empujar el bolo hacia el esófago.',
+                    explanation: 'los labios seleccionan el alimento, los dientes lo desgarran y la lengua empuja el bolo hacia el esófago.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['labios', 'dientes', 'lengua'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'etapas digestivas',
+                    title: 'absorción y defecación',
+                    instruction: 'Completar la frase:<br><br>la ______ es el paso de nutrientes por la mucosa, mientras que la ______ es la eliminación de residuos.',
+                    blanks: ['absorción', 'defecación'],
+                    tutor: 'diferencia entre el aprovechamiento de moléculas en el intestino y la salida de desechos por el ano.',
+                    explanation: 'la absorción permite el paso de nutrientes a la mucosa y la defecación asegura la eliminación de residuos finales.'
+                },
+                {
+                    type: 'text',
+                    badge: 'fisiología circulatoria',
+                    title: 'funciones de la sangre',
+                    instruction: 'relata las responsabilidades primordiales que tiene el tejido sanguíneo para con las células y tejidos.',
+                    tutor: 'visualiza el transporte de gases y elementos vitales, además del acarreo de desechos metabólicos.',
+                    explanation: 'la sangre permite oxigenar células, recoger dióxido de carbono y brindar nutrición a todos los órganos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['oxigenar', 'recoger', 'nutricion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'hematología básica',
+                    title: 'elementos de la sangre',
+                    instruction: 'selecciona los componentes formes que se producen en la médula ósea y circulan en el plasma.',
+                    items: [
+                        { text: 'Glóbulos rojos', correct: true },
+                        { text: 'Glóbulos blancos', correct: true },
+                        { text: 'Plaquetas', correct: true },
+                        { text: 'Nefronas', correct: false },
+                        { text: 'Alvéolos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las células encargadas del transporte de oxígeno, defensa y coagulación.',
+                    explanation: 'el plasma contiene glóbulos rojos, blancos y plaquetas definidos según las necesidades del cuerpo animal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'sistema respiratorio',
+                    title: 'intercambio de gases o hematosis',
+                    instruction: 'detalla cómo ocurre el proceso de hematosis dentro de los sacos alveolares pulmonares.',
+                    tutor: 'enfócate en el momento en que el aire inspirado entra en contacto con los capilares sanguíneos.',
+                    explanation: 'en los alvéolos se produce el intercambio gaseoso entre el aire inspirado y la sangre circulante.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['alveolos', 'intercambio', 'sangre'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'sistema urinario',
+                    title: 'la nefrona',
+                    instruction: 'Marca afirmaciones correctas sobre la unidad funcional del riñón.',
+                    items: [
+                        { text: 'La nefrona es la unidad principal para filtrar la sangre.', color: 'green' },
+                        { text: 'El glomérulo no participa en la excreción de orina.', color: 'red' },
+                        { text: 'La nefrona ayuda a controlar el pH del organismo.', color: 'green' },
+                        { text: 'El riñón solo tiene función endocrina y no de filtración.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia esta estructura microscópica con la depuración del plasma y la regulación de la presión.',
+                    explanation: 'la nefrona es vital para filtrar la sangre y controlar el pH del organismo animal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'sistema nervioso',
+                    title: 'la neurona',
+                    instruction: 'puntualiza las capacidades que poseen estas células de elevada complejidad funcional.',
+                    tutor: 'piensa en cómo se transmite el impulso nervioso a través de las redes de tejido.',
+                    explanation: 'las neuronas pueden generar, propagar y conducir impulsos eléctricos para transmitir información por el cuerpo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['generar', 'propagar', 'conducir'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'ingeniería genética',
+                    title: 'alcances de la terapia genética',
+                    instruction: 'analiza para qué fines se utiliza la manipulación del ADN y qué problemas busca evitar en el ganado.',
+                    tutor: 'reflexiona sobre la capacidad de intervenir en genes defectuosos para mejorar la salud de las especies.',
+                    explanation: 'la técnica permite eliminar regiones defectuosas para restablecer funciones y evitar enfermedades hereditarias.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['eliminar', 'restablecer', 'evitar'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'patología comparada',
+                    title: 'vulnerabilidad del ciego en herbívoros',
+                    instruction: 'explica por qué el desarrollo del ciego es un factor crítico de riesgo en caballos y roedores herbívoros.',
+                    tutor: 'considera la rapidez con la que una falla en esta cámara de fermentación afecta la vida del animal.',
+                    explanation: 'las patologías del ciego comprometen la salud y pueden ocasionar la muerte del animal en pocas horas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['patologia', 'salud', 'muerte'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'salud pulmonar',
+                    title: 'contaminantes ambientales',
+                    instruction: 'identifica los elementos mencionados que dañan las partes delicadas del sistema respiratorio animal.',
+                    items: [
+                        { text: 'Partículas de polvo', correct: true },
+                        { text: 'Alérgenos', correct: true },
+                        { text: 'Humo del tabaco', correct: true },
+                        { text: 'Oxígeno puro', correct: false },
+                        { text: 'Microbios nocivos', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los agentes externos que provocan trastornos respiratorios muy comunes en animales.',
+                    explanation: 'el polvo, los alérgenos y el humo del tabaco pueden dañar el sistema causando trastornos frecuentes.'
+                },
+                {
+                    type: 'text',
+                    badge: 'dinámica cardíaca',
+                    title: 'abusos del sistema circulatorio',
+                    instruction: 'evalúa por qué los trastornos cardíacos suelen estar relacionados con el comportamiento del individuo.',
+                    tutor: 'piensa en cómo las decisiones de vida impactan en la "bomba de la vida" y su flujo regular.',
+                    explanation: 'los abusos y excesos comprometen el objetivo vital de todo el sistema circulatorio y la consciencia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['abuso', 'exceso', 'objetivo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'regulación interna',
+                    title: 'el equilibrio hídrico renal',
+                    instruction: 'Completar la frase:<br><br>los riñones ajustan la ______ para mantener un ______ entre el ingreso y las ______ de líquido.',
+                    blanks: ['excreción', 'balance', 'pérdidas'],
+                    tutor: 'recuerda el papel del riñón como único órgano capaz de regular las salidas de agua mediante la orina.',
+                    explanation: 'ajustar la excreción permite un balance hídrico compensando las pérdidas de líquido del cuerpo animal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'etología aplicada',
+                    title: 'conducta y adaptación',
+                    instruction: 'desribe cómo influye la combinación de conductas innatas y aprendidas en la vida de los animales domésticos.',
+                    tutor: 'analiza el resultado de sumar la carga genética con las vivencias individuales del animal.',
+                    explanation: 'la combinación de conductas mejora la adaptación del animal basándose en su experiencia individual.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['combinacion', 'adaptacion', 'experiencia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'ética profesional',
+                    title: 'las cinco libertades del bienestar animal',
+                    instruction: 'selecciona los requisitos indispensables que deben respetarse para asegurar la salud y bienestar animal.',
+                    items: [
+                        { text: 'Ausencia de hambre', correct: true },
+                        { text: 'Ausencia de miedo', correct: true },
+                        { text: 'Derecho a la reproducción masiva', correct: false },
+                        { text: 'Ausencia de dolor', correct: true },
+                        { text: 'Ajuste al comportamiento esencial', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica los estados negativos que deben ser eliminados del entorno del animal para que esté sano.',
+                    explanation: 'el bienestar animal exige ausencia de hambre, miedo y dolor respetando su comportamiento esencial.'
+                },
+                {
+                    type: 'text',
+                    badge: 'neurología crítica',
+                    title: 'vulnerabilidad del tejido nervioso',
+                    instruction: 'detalla las consecuencias de una lesión en el sistema nervioso considerando su capacidad de recuperación.',
+                    tutor: 'asocia la fragilidad del tejido con el tiempo que le toma al cuerpo intentar repararlo.',
+                    explanation: 'al ser un tejido delicado, requiere suministro de sangre fiable y su reparación suele ser muy lenta.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['delicado', 'suministro', 'lenta'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'fisiología de la micción',
+                    title: 'el reflejo de orinar',
+                    instruction: 'Marca afirmaciones correctas sobre el vaciamiento de la vejiga.',
+                    items: [
+                        { text: 'En domésticos la micción puede ser un reflejo condicionado.', color: 'green' },
+                        { text: 'La distensión de las paredes no influye en el vaciamiento.', color: 'red' },
+                        { text: 'El músculo detrusor se contrae durante la micción.', color: 'green' },
+                        { text: 'Los esfínteres deben cerrarse para que la orina salga.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'visualiza la relación entre la presión de las paredes y la apertura de las válvulas de salida.',
+                    explanation: 'el reflejo condicionado permite que el detrusor se contraiga para el vaciamiento de la vejiga.'
+                },
+                {
+                    type: 'text',
+                    badge: 'reproducción animal',
+                    title: 'la barrera del cortejo',
+                    instruction: 'explica por qué la maduración de las células sexuales no garantiza por sí sola el apareamiento exitoso.',
+                    tutor: 'piensa en los factores psicológicos y cambios químicos necesarios antes de la cópula.',
+                    explanation: 'sin el cortejo previo, la desconfianza mutua y la agresión entre sexos impiden el apareamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cortejo', 'desconfianza', 'agresion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'escenarios de fermentación',
+                    title: 'digestión de la vaca',
+                    instruction: 'relata el proceso que realiza el animal tras sentirse satisfecho para digerir la fibra de los forrajes.',
+                    tutor: 'sigue el camino del bolo alimenticio desde el estómago hacia la boca y su vuelta al sistema digestivo.',
+                    explanation: 'la vaca devuelve la comida para rumiar y permitir que los microorganismos fermenten la fibra.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['devuelve', 'rumiar', 'microorganismo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'digestión en aves',
+                    title: 'funciones del buche y molleja',
+                    instruction: 'Marca afirmaciones correctas sobre el tracto digestivo de las aves.',
+                    items: [
+                        { text: 'El buche sirve para humedecer y ablandar los alimentos.', color: 'green' },
+                        { text: 'Las aves trituran el alimento con sus dientes.', color: 'red' },
+                        { text: 'La molleja segrega jugos para la digestión verdadera.', color: 'green' },
+                        { text: 'El alimento no puede ser regurgitado para las crías.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica los órganos especializados que reemplazan la función masticatoria dental en estas especies.',
+                    explanation: 'el buche ablanda el alimento y la molleja funciona como el estómago verdadero de las aves.'
+                },
+                {
+                    type: 'text',
+                    badge: 'casos de hidratación',
+                    title: 'monitoreo del volumen urinario',
+                    instruction: 'propone cómo determinar si la cantidad de orina de un perro es normal basándote en los datos de volumen por peso.',
+                    tutor: 'utiliza el cálculo de mililitros por kilogramo para estimar la producción diaria y horaria.',
+                    explanation: 'se estima un volumen normal en el perro de unos 2 ml por kilo cada hora.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['volumen', 'perro', 'hora'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'sistema de relación',
+                    title: 'tipos de estímulos ambientales',
+                    instruction: 'un animal percibe cambios en su entorno. Identifica qué tipos de estímulos pueden provocar una respuesta celular.',
+                    items: [
+                        { text: 'Térmicos', correct: true },
+                        { text: 'Químicos', correct: true },
+                        { text: 'Eléctricos', correct: true },
+                        { text: 'Gravitatorios', correct: true },
+                        { text: 'Poéticos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las variaciones físicas y químicas del medio mencionadas en la fisiología de relación.',
+                    explanation: 'la célula responde a estímulos térmicos, químicos, eléctricos o gravitatorios del ambiente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'impulsos neuronales',
+                    title: 'transmisión por sinapsis',
+                    instruction: 'relata el procedimiento mediante el cual el impulso salta de una neurona a otra en los empalmes.',
+                    tutor: 'piensa en el movimiento ondulatorio y químico que ocurre en el punto de contacto interneuronal.',
+                    explanation: 'los impulsos en forma de movimientos de iones saltan entre neuronas en la sinapsis.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['impulso', 'iones', 'sinapsis'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'control motor',
+                    title: 'sistema somático vs autónomo',
+                    instruction: 'Marca afirmaciones correctas sobre el control de los órganos.',
+                    items: [
+                        { text: 'El sistema somático controla actividades voluntarias.', color: 'green' },
+                        { text: 'Mover la cola es una acción del sistema autónomo.', color: 'red' },
+                        { text: 'El latido del corazón es controlado de forma involuntaria.', color: 'green' },
+                        { text: 'El sistema simpático prepara al cuerpo para el reposo.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'diferencia entre las acciones que el animal decide realizar y aquellas funciones vitales automáticas.',
+                    explanation: 'el sistema somático rige lo voluntario mientras el autónomo controla lo involuntario como el corazón.'
+                },
+                {
+                    type: 'text',
+                    badge: 'fisiología de la lactancia',
+                    title: 'las etapas de la lactogénesis',
+                    instruction: 'describe las diferencias entre las dos fases del inicio de la lactación en la hembra.',
+                    tutor: 'diferencia el primer producto rico en defensas de la síntesis posterior de los azúcares de la leche.',
+                    explanation: 'la fase inicial implica la formación del calostro y la segunda inicia la síntesis de lactosa.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['formacion', 'calostro', 'lactosa'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'metabolismo lácteo',
+                    title: 'requerimientos para la producción',
+                    instruction: 'identifica las sustancias necesarias que la glándula mamaria debe recibir de la sangre para sintetizar leche.',
+                    items: [
+                        { text: 'Agua', correct: true },
+                        { text: 'Glucosa', correct: true },
+                        { text: 'Aminoácidos', correct: true },
+                        { text: 'Calcio', correct: true },
+                        { text: 'Toxinas', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los nutrientes básicos y minerales que se incrementan tras el parto en el riego sanguíneo.',
+                    explanation: 'la glándula requiere agua, glucosa, aminoácidos y calcio para la secreción de leche.'
+                },
+                {
+                    type: 'text',
+                    badge: 'conducta reproductiva',
+                    title: 'la eyección de leche',
+                    instruction: 'relata cómo el estímulo mecánico de la cría desencadena la salida del alimento de la glándula mamaria.',
+                    tutor: 'asocia el contacto físico con la respuesta neuroendocrina que vence la resistencia del pezón.',
+                    explanation: 'la succión activa un reflejo neuroendocrino con participación de la oxitocina para la eyección.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['succion', 'reflejo', 'oxitocina'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'termorregulación dérmica',
+                    title: 'respuesta de la piel',
+                    instruction: 'Marca afirmaciones sobre los quimiorreceptores y la temperatura.',
+                    items: [
+                        { text: 'Los receptores pueden erectar los folículos pilosos.', color: 'green' },
+                        { text: 'La erección del pelo sirve para enfriar el cuerpo.', color: 'red' },
+                        { text: 'Esta acción busca ampliar la temperatura corporal.', color: 'green' },
+                        { text: 'Los folículos pilosos no tienen relación con los nervios.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'piensa en el mecanismo de "piel de gallina" como una defensa ante el frío ambiental.',
+                    explanation: 'los receptores erectan folículos para ampliar y conservar la temperatura corporal.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'técnica renal',
+                    title: 'pasos en la formación de la orina',
+                    instruction: 'ordena y selecciona los cuatro procesos secuenciales que ocurren en la nefrona para depurar la sangre.',
+                    items: [
+                        { text: 'Filtración', correct: true },
+                        { text: 'Reabsorción', correct: true },
+                        { text: 'Secreción', correct: true },
+                        { text: 'Excreción', correct: true },
+                        { text: 'Combustión', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue el camino desde que la sangre entra al glomérulo hasta que el desecho llega a la pelvis renal.',
+                    explanation: 'la formación de orina requiere filtración, reabsorción, secreción y finalmente la excreción.'
+                },
+                {
+                    type: 'text',
+                    badge: 'genética celular',
+                    title: 'estructura del ADN',
+                    instruction: 'explica el procedimiento mediante el cual el ADN empaqueta y organiza la información hereditaria.',
+                    tutor: 'visualiza la forma de escalera de caracol y cómo estas moléculas se agrupan en elementos en forma de X.',
+                    explanation: 'el ADN de doble hélice contiene genes y se empaqueta en cromosomas dentro del núcleo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['doble helice', 'genes', 'cromosomas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'reproducción de la unidad básica',
+                    title: 'mitosis y meiosis',
+                    instruction: 'Completar la frase:<br><br>en la reproducción, la célula madre garantiza que las ______ reciban una copia exacta de la ______ mediante la ______.',
+                    blanks: ['hijas', 'información', 'mitosis'],
+                    tutor: 'enfócate en el proceso de división que asegura una dotación cromosómica completa para cada nueva célula.',
+                    explanation: 'la mitosis garantiza que las células hijas reciban la información genética exacta.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'práctica de nutrición celular',
+                    title: 'respiración interna',
+                    instruction: 'Marca las fases correctas de la obtención de energía en la célula.',
+                    items: [
+                        { text: 'La respiración anaeróbica no requiere oxígeno.', color: 'green' },
+                        { text: 'La mitocondria no participa en la generación de energía.', color: 'red' },
+                        { text: 'La respiración aeróbica descompone los desechos totalmente.', color: 'green' },
+                        { text: 'El alcohol es un producto final de la respiración aeróbica.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'diferencia entre la descomposición parcial sin aire y la combustión completa con oxígeno disponible.',
+                    explanation: 'la respiración celular incluye fases anaeróbica y aeróbica para liberar energía vital.'
+                },
+                {
+                    type: 'text',
+                    badge: 'jerarquía biológica',
+                    title: 'niveles de organización animal',
+                    instruction: 'detalla la progresión estructural desde la unidad más simple dotada de vida hasta el organismo completo.',
+                    tutor: 'sigue el flujo que va desde la citología pasando por la histología hasta llegar a la anatomía macroscópica.',
+                    explanation: 'el organismo se organiza desde células que forman tejidos y estos se agrupan en sistemas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['celulas', 'tejidos', 'sistemas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'organización nerviosa',
+                    title: 'modelos de sistemas animales',
+                    instruction: 'identifica los modelos de organización del tejido nervioso que varían según el tipo de ser vivo.',
+                    items: [
+                        { text: 'Red difusa', correct: true },
+                        { text: 'Cordón nervioso', correct: true },
+                        { text: 'Sistema ganglionar', correct: true },
+                        { text: 'Sistema esquelético', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las estructuras que se unen en redes, cordones o abultamientos específicos.',
+                    explanation: 'los animales ponen organización por red difusa, cordón nervioso o sistema ganglionar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'anatomía del sistema renal',
+                    title: 'partes del riñón por especie',
+                    instruction: 'explica las diferencias morfológicas y de ubicación entre el riñón del equino y el del bovino.',
+                    tutor: 'observa la forma de corazón frente a la forma de lóbulos y su relación con las vértebras lumbares.',
+                    explanation: 'el riñón equino tiene asimetría bajo las costillas mientras el bovino es lobulado.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['asimetria', 'lobulado', 'costillas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'componentes de la conducta',
+                    title: 'anatomía de la acción',
+                    instruction: 'Marca los elementos básicos que posee toda acción comportamental.',
+                    items: [
+                        { text: 'El mecanismo desencadenante inicia la acción.', color: 'green' },
+                        { text: 'El programa es el segundo componente básico.', color: 'green' },
+                        { text: 'El impulso no es necesario para la conducta animal.', color: 'red' },
+                        { text: 'Los instintos solo existen en la conducta aprendida.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'diferencia entre las acciones que el animal decide realizar y aquellas funciones vitales automáticas.',
+                    explanation: 'toda acción posee un mecanismo, un programa y un impulso básico conductor.'
+                },
+                {
+                    type: 'text',
+                    badge: 'fisiología del aprendizaje',
+                    title: 'centros de la conducta animal',
+                    instruction: 'detalla qué estructuras cerebrales gestionan las respuestas fisiológicas de la conducta y los estados de ánimo.',
+                    tutor: 'enfócate en la masa localizada alrededor del hilio de los hemisferios cerebrales.',
+                    explanation: 'el sistema límbico de sustancia gris gestiona la conducta relacionada con la memoria.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sistema limbico', 'sustancia gris', 'memoria'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'etapas de la nutrición celular',
+                    title: 'procesos metabólicos específicos',
+                    instruction: 'identifica los pasos técnicos mediante los cuales la célula manipula la materia y energía del entorno.',
+                    items: [
+                        { text: 'Incorporación de nutrientes', correct: true },
+                        { text: 'Digestión previa', correct: true },
+                        { text: 'Utilización', correct: true },
+                        { text: 'Eliminación de desechos', correct: true },
+                        { text: 'Fotosíntesis animal', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue la secuencia desde que el nutriente atraviesa la membrana hasta que el residuo es expulsado por exocitosis.',
+                    explanation: 'la nutrición implica la incorporación, utilización y posterior eliminación de los desechos metabólicos.'
+                }
+            ]
+        };
 
         let currentModule = '';
         let currentIndex = 0;
@@ -1249,10 +1195,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
@@ -1305,32 +1268,5 @@ const modules = {
             }
         }
     </script>
-<script>
-/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
-let lastHuella = 0;
-
-document.addEventListener("mousemove", (e) => {
-    // SOLO cuando está visible la pantalla de selección
-    const inicio = document.getElementById("selectionScreen");
-    if (!inicio || inicio.style.display === "none") return;
-
-    const now = Date.now();
-    if (now - lastHuella < 140) return; // velocidad suave
-    lastHuella = now;
-
-    const huella = document.createElement("span");
-    huella.className = "huella";
-    huella.textContent = "🐾";
-
-    huella.style.left = (e.clientX + 4) + "px";
-    huella.style.top = (e.clientY + 4) + "px";
-
-    document.body.appendChild(huella);
-
-    setTimeout(() => {
-        huella.remove();
-    }, 2800);
-});
-</script>
 </body>
 </html>
